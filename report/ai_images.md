@@ -1,7 +1,21 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
+- Model / công cụ: `stable-diffusion-v1-5/stable-diffusion-v1-5` (chạy bằng thư viện `diffusers` trên Google Colab T4 GPU, độ phân giải `768×432`, tuân thủ giấy phép CreativeML OpenRAIL-M).
 - Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
+  - **G1 (Trẻ em sau xe buýt):** `"dashcam photo, Vietnamese residential street, child stepping out from behind a parked bus"`
+  - **G2 (Đêm mưa):**
+    - Prompt gốc: `"dashcam photo, Hanoi street at night, heavy rain, pedestrian crossing, wet road reflections"`
+    - Prompt sửa bổ sung (giảm nhòe đèn): `"view from inside a car dashboard, eye-level street view, Hanoi street at night in rain, clear cars and pedestrians crossing, headlights, sharp focus"`
+  - **G3 (Ngõ hẹp ban ngày):** `"dashcam photo, narrow Vietnamese alley, parked cars, people walking, daytime"`
+  - **G4 (Sương mù):** `"dashcam photo, Vietnamese road in dense fog, bus and cars ahead, person on roadside"`
+  - **G5 (Giờ tan tầm):**
+    - Prompt gốc: `"dashcam photo, crowded Vietnamese city street at rush hour, buses, cars, pedestrians"`
+    - Prompt sửa bổ sung (sửa góc nhìn từ trên cao): `"view from inside a car windshield, eye-level street view, crowded Hanoi street traffic jam, buses and cars right in front, pedestrians, daytime"`
+- Số ảnh sinh ra: 40 (30 ảnh đợt 1 + 10 ảnh sinh bù cho G2 và G5)            Số ảnh giữ lại: 24 (G1: 5, G2: 4, G3: 5, G4: 5, G5: 5; đã loại 16 ảnh lỗi)
 - Lỗi thường gặp ở ảnh AI:
+  - **Nhòe chuyển động và lóa sáng (Motion blur):** Xảy ra nhiều ở nhóm G2 (`g2_01`, `g2_03`, `g2_04`, `g2_06`, `g2_07`, `g2_08`), ánh đèn đêm phản chiếu xuống mặt đường ướt làm nhòe toàn bộ hình dạng người và xe.
+  - **Sai góc nhìn camera:** Toàn bộ 6 ảnh G5 đợt 1 bị vẽ theo góc chụp từ trên cao/cầu vượt nhìn xuống thay vì góc dashcam ngang tầm mắt; ảnh `g1_03.png` bị chuyển thành góc chân dung cận cảnh.
+  - **Vật thể quá nhỏ hoặc thiếu đối tượng:** Ảnh `g3_02.png` và `g5_11.png` có người/xe ở quá xa (dưới ngưỡng `20×20 px`); ảnh `g4_06.png` đường trống trơn trong sương mù, không có đối tượng để gán nhãn.
 - So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+  - **Hơn:** Phản ánh sát bối cảnh giao thông Việt Nam thực tế (ngõ hẹp, nhà ống, dây điện, mật độ xe đông đúc, trẻ em băng qua đường); hiệu ứng thời tiết đêm mưa và sương mù tự nhiên, đa dạng góc phố và không bị lặp lại kiến trúc 3D cứng nhắc như bản đồ Town03 của CARLA.
+  - **Kém:** Không xuất sẵn nhãn tự động (ground-truth bounding box/mask) nên tốn thời gian gán tay; khó kiểm soát chính xác vị trí, khoảng cách từng vật thể theo kịch bản định sẵn và dễ gặp lỗi biến dạng chi tiết hoặc sai góc camera.
